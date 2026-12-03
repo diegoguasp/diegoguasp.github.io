@@ -1,5 +1,3 @@
-# diegoguasp.github.io
+# Pagina web de Diego Guasp
 
-### Landing Page para Diego Guasp
-
-#### https://diegoguasp.com
+#### diegoguasp.com
