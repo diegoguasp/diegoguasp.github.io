@@ -21,18 +21,18 @@ const RELEASE = {
   active: false,                      // true = visible para todos
   autoOpen: true,                     // true = se abre sola al entrar; false = solo aparece el botón flotante
 
-  title: 'Título del release',
-  artist: '',                         // opcional, ej. 'con Nombre de la artista'
+  title: 'Enjoy The Silence',
+  artist: 'Irene & Diego Guasp',                         // opcional, ej. 'con Nombre de la artista'
   kind: { es: 'Single', en: 'Single' },   // 'Álbum' / 'Album', 'EP', etc.
 
   // Fecha y hora de salida. México Central = -06:00
-  date: '2027-03-05T00:00:00-06:00',
+  date: '2027-02-28T00:00:00-06:00',
 
   cover: 'Imagenes/Releases/cover.jpg',   // portada cuadrada; si no existe, se muestra un bloque con el título
 
   blurb: {
-    es: 'Descripción corta del lanzamiento. Cuenta de qué trata y por qué vale la pena escucharlo.',
-    en: 'Short description of the release. Tell what it is about and why it is worth a listen.'
+    es: 'Hicimos un cover de Depeche Mode. Puedes pre-guardarlo ahora.',
+    en: 'We made a cover of Depeche Mode. You can pre-save it now.'
   },
 
   // Link de pre-save generado en Show.co (CD Baby) para Spotify y Apple Music
