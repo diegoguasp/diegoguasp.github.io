@@ -28,7 +28,7 @@ const RELEASE = {
   // Fecha y hora de salida. México Central = -06:00
   date: '2027-02-28T00:00:00-06:00',
 
-  cover: 'Imagenes/Releases/cover.jpg',   // portada cuadrada; si no existe, se muestra un bloque con el título
+  cover: 'Imagenes/Releases/cover.png',   // portada cuadrada; si no existe, se muestra un bloque con el título
 
   blurb: {
     es: 'Hicimos un cover de Depeche Mode. Puedes pre-guardarlo ahora.',
