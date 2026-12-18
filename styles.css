@@ -305,3 +305,22 @@ footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 4
   .agenda-features { grid-template-columns: 1fr; }
   .hero { padding-top: 6rem; }
 }
+
+/* Tarjeta de lanzamiento en móvil: botones arriba del contador */
+@media (max-width: 900px) {
+  .release-info { display: flex; flex-direction: column; }
+  .release-info > * { order: 10; }
+  .release-info > .section-eyebrow { order: 0; }
+  .release-info > .release-kind { order: 1; }
+  .release-info > .release-title { order: 2; }
+  .release-info > .release-artist { order: 3; margin-bottom: 0; }
+  .release-info > .release-actions { order: 4; margin-top: 1.25rem; }
+  .release-info > .release-note { order: 5; }
+  .release-info > .release-countdown { order: 6; margin: 1.5rem 0 0; }
+  .release-info > .release-blurb { order: 7; margin: 1.5rem 0 0; }
+}
+@media (max-width: 600px) {
+  .release-inner { gap: 1.25rem; }
+  .release-cover { max-width: 200px; }
+  .release-cover-fallback { font-size: 1.35rem; }
+}
