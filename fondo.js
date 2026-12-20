@@ -1,4 +1,4 @@
-/* Fondo decorativo: ondas de sonido tenues (más oscuras arriba, más claras abajo).
+/* Fondo decorativo: ondas de sonido tenues (más claras arriba, más oscuras abajo).
    Solo diseño: no toca la lógica del sitio. Respeta prefers-reduced-motion. */
 (function () {
   'use strict';
@@ -21,12 +21,12 @@
   var driftG = el('g', { 'class': 'w-drift' }, scrollG);
 
   // Periodo de cada onda = 160 (dos segmentos de 80) → bucle continuo sin saltos.
-  // 'o' = opacidad del trazo negro: degradado de la onda superior (más oscura) a la inferior (más clara).
+  // 'o' = opacidad del trazo negro: degradado de la onda superior (más clara) a la inferior (más oscura).
   var defs = [
-    { y: 560, a: 60, o: 0.50, w: 1.4 },
-    { y: 620, a: 38, o: 0.36, w: 1.3 },
-    { y: 680, a: 78, o: 0.24, w: 1.2 },
-    { y: 740, a: 24, o: 0.15, w: 1.1 }
+    { y: 560, a: 60, o: 0.15, w: 1.4 },
+    { y: 620, a: 38, o: 0.24, w: 1.3 },
+    { y: 680, a: 78, o: 0.36, w: 1.2 },
+    { y: 740, a: 24, o: 0.50, w: 1.1 }
   ];
   defs.forEach(function (d) {
     var p = 'M-320 ' + d.y + ' q40 ' + (-d.a) + ' 80 0';
