@@ -4,7 +4,7 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   // Intensidad (puede sobrescribirse con window.FONDO_CFG antes de cargar este archivo)
-  var C = Object.assign({ color: '#000', dgOp: 0.14, dgMin: 0.06, dgW: 1.6, waveMul: 1, waveW: 1 }, window.FONDO_CFG || {});
+  var C = Object.assign({ color: '#000', dgOp: 0.85, dgMin: 0.5, dgW: 1.6, waveMul: 2.4, waveW: 1.3 }, window.FONDO_CFG || {});
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(name, attrs, parent) {
@@ -24,16 +24,16 @@
   var driftG = el('g', { 'class': 'w-drift' }, scrollG);
   // Periodo de cada onda = 160 (dos segmentos de 80) → bucle continuo sin saltos
   var defs = [
-    { y: 560, a: 60, o: 0.11, w: 1.3, cls: '' },
-    { y: 620, a: 38, o: 0.09, w: 1.2, cls: '' },
-    { y: 680, a: 78, o: 0.07, w: 1.1, cls: 'w-hide-m' },
-    { y: 740, a: 24, o: 0.06, w: 1.0, cls: 'w-hide-m' }
+    { y: 560, a: 60, o: 0.11, w: 1.3 },
+    { y: 620, a: 38, o: 0.09, w: 1.2 },
+    { y: 680, a: 78, o: 0.07, w: 1.1 },
+    { y: 740, a: 24, o: 0.06, w: 1.0 }
   ];
   defs.forEach(function (d) {
     var p = 'M-320 ' + d.y + ' q40 ' + (-d.a) + ' 80 0';
     for (var i = 0; i < 24; i++) p += ' t80 0';
     el('path', { d: p, fill: 'none', stroke: C.color, 'stroke-opacity': Math.min(1, d.o * C.waveMul), 'stroke-width': d.w * C.waveW,
-      'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke', 'class': d.cls }, driftG);
+      'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }, driftG);
   });
 
   /* ── Iniciales DG ── */
