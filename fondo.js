@@ -4,7 +4,7 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   // Intensidad (puede sobrescribirse con window.FONDO_CFG antes de cargar este archivo)
-  var C = Object.assign({ color: '#000', dgOp: 0.85, dgMin: 0.5, dgW: 1.6, waveMul: 2.4, waveW: 1.3 }, window.FONDO_CFG || {});
+  var C = Object.assign({ color: '#000', dgOp: 0.3, dgMin: 0.3, dgW: 1.6, waveMul: 2.4, waveW: 1.3 }, window.FONDO_CFG || {});
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(name, attrs, parent) {
@@ -52,6 +52,9 @@
   });
   paths.forEach(function (p) { p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; });
 
+  // Onda triangular: 0→1 (se dibuja) y 1→0 (se borra en reversa), de forma continua
+  function tri(p) { p = ((p % 2) + 2) % 2; return p <= 1 ? p : 2 - p; }
+
   function setDraw(v) {
     // Cada trazo empieza un poco después del anterior
     paths.forEach(function (p, i) {
@@ -75,8 +78,8 @@
     ticking = false;
     var y = window.pageYOffset || 0;
     var prog = Math.min(1, y / maxScroll);
-    // Trazo: parte en 0.35 y se completa tras ~1.2 pantallas de scroll
-    var draw = Math.max(introV, Math.min(1, 0.35 + y / (vh * 1.2)));
+    // Trazo: se dibuja y se borra en reversa una y otra vez (1 pantalla de scroll por tramo)
+    var draw = tri(introV + y / (vh * 1.0));
     if (introDone || y > 0) setDraw(draw);
     // Iniciales: suben un poco y se atenúan al avanzar la página
     var fade = Math.max(C.dgMin, C.dgOp - prog * (C.dgOp - C.dgMin) * 2);
@@ -93,7 +96,7 @@
     if (t0 === null) t0 = ts;
     var k = Math.min(1, (ts - t0) / 1800);
     introV = 0.35 * (1 - Math.pow(1 - k, 3));
-    setDraw(Math.max(introV, Math.min(1, 0.35 * k + (window.pageYOffset || 0) / (vh * 1.2))));
+    setDraw(tri(introV + (window.pageYOffset || 0) / vh));
     if (k < 1) requestAnimationFrame(intro); else { introDone = true; update(); }
   }
 
