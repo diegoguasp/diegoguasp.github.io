@@ -4,7 +4,7 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   // Intensidad (puede sobrescribirse con window.FONDO_CFG antes de cargar este archivo)
-  var C = Object.assign({ dgOp: 0.14, dgMin: 0.06, dgW: 1.6, waveMul: 1, waveW: 1 }, window.FONDO_CFG || {});
+  var C = Object.assign({ color: '#000', dgOp: 0.14, dgMin: 0.06, dgW: 1.6, waveMul: 1, waveW: 1 }, window.FONDO_CFG || {});
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function el(name, attrs, parent) {
@@ -32,13 +32,13 @@
   defs.forEach(function (d) {
     var p = 'M-320 ' + d.y + ' q40 ' + (-d.a) + ' 80 0';
     for (var i = 0; i < 24; i++) p += ' t80 0';
-    el('path', { d: p, fill: 'none', stroke: '#14090E', 'stroke-opacity': Math.min(1, d.o * C.waveMul), 'stroke-width': d.w * C.waveW,
+    el('path', { d: p, fill: 'none', stroke: C.color, 'stroke-opacity': Math.min(1, d.o * C.waveMul), 'stroke-width': d.w * C.waveW,
       'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke', 'class': d.cls }, driftG);
   });
 
   /* ── Iniciales DG ── */
   var dg = el('svg', { 'class': 'fondo-dg', viewBox: '0 0 300 150' }, wrap);
-  var g = el('g', { fill: 'none', stroke: '#14090E', 'stroke-width': C.dgW, 'stroke-linecap': 'round',
+  var g = el('g', { fill: 'none', stroke: C.color, 'stroke-width': C.dgW, 'stroke-linecap': 'round',
     'stroke-linejoin': 'round' }, dg);
   var paths = [
     // D (contorno exterior) y trazo interior fino
@@ -79,7 +79,7 @@
     var draw = Math.max(introV, Math.min(1, 0.35 + y / (vh * 1.2)));
     if (introDone || y > 0) setDraw(draw);
     // Iniciales: suben un poco y se atenúan al avanzar la página
-    var fade = Math.max(C.dgMin, C.dgOp - prog * 0.5);
+    var fade = Math.max(C.dgMin, C.dgOp - prog * (C.dgOp - C.dgMin) * 2);
     dg.style.opacity = String(fade);
     dg.style.transform = 'translate(-50%, calc(-50% - ' + Math.round(prog * 80) + 'px))';
     // Ondas: avanzan en horizontal y suben ligeramente con el scroll

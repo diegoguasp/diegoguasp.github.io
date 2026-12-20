@@ -335,15 +335,15 @@
 <script src="release.js"></script>
 <script>
 (function(){
-  var L={1:{dgOp:.14,dgMin:.06,dgW:1.6,waveMul:1,waveW:1},
-         2:{dgOp:.27,dgMin:.12,dgW:2.4,waveMul:2,waveW:1.7},
-         3:{dgOp:.42,dgMin:.18,dgW:3.4,waveMul:3,waveW:2.4}};
+  var L={1:{color:'#000',dgOp:.85,dgMin:.5,dgW:1.6,waveMul:2.4,waveW:1.3},
+         2:{color:'#000',dgOp:.7,dgMin:.4,dgW:2.2,waveMul:3.2,waveW:1.6},
+         3:{color:'#000',dgOp:.55,dgMin:.3,dgW:3,waveMul:4,waveW:2}};
   var n=+(new URLSearchParams(location.search).get('n'))||2; if(!L[n]) n=2;
   window.FONDO_CFG=L[n];
   window.addEventListener('DOMContentLoaded',function(){
     var b=document.createElement('div');
     b.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;gap:6px;background:#14090E;padding:6px;border-radius:8px;font:500 12px Jost,sans-serif';
-    [['1','Actual'],['2','Media'],['3','Fuerte']].forEach(function(o){
+    [['1','Negro fino'],['2','Negro medio'],['3','Negro grueso']].forEach(function(o){
       var a=document.createElement('a');a.href='?n='+o[0];a.textContent=o[0]+' · '+o[1];
       a.style.cssText='padding:6px 12px;border-radius:5px;text-decoration:none;color:'+(+o[0]===n?'#14090E':'#F3EAE4')+';background:'+(+o[0]===n?'#F3EAE4':'transparent');
       b.appendChild(a);});
