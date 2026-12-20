@@ -137,10 +137,6 @@ const RELEASE = {
             <div class="cd-cell"><span class="cd-num" data-cd="s">--</span><span class="cd-label">${t('Seg', 'Sec')}</span></div>
           </div>
           <div class="release-actions">${main}${order}</div>
-          <p class="release-note">${t(
-            'Pre-guarda y se agregará a tu biblioteca el día del lanzamiento.',
-            'Pre-save it and it will be added to your library on release day.'
-          )}</p>
         </div>`);
   }
 
