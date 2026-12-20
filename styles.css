@@ -332,6 +332,4 @@ footer { background: rgba(233,218,210,0.8); border-top: 1px solid var(--border);
 .fondo-waves .w-scroll { will-change: transform; }
 .fondo-waves .w-drift { animation: wave-drift 38s linear infinite; }
 @keyframes wave-drift { to { transform: translateX(-160px); } }
-.fondo-dg { left: 50%; top: 46%; width: min(94vw, 150vh); height: auto; transform: translate(-50%, -50%); will-change: transform, opacity; opacity: 0.85; }
-@media (max-width: 700px) { .fondo-dg { top: 40%; } }
 @media (prefers-reduced-motion: reduce) { .fondo-waves .w-drift { animation: none; } }
