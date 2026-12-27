@@ -39,12 +39,13 @@
 
   /* Posición vertical: la primera onda arranca justo debajo de los botones del inicio,
      sea cual sea el dispositivo (calcula el desplazamiento a partir de la posición real). */
+  var EXTRA = 320;         // debe coincidir con 'bottom: -320px' de .fondo en el CSS
   var GAP = 24;            // espacio entre los botones y la primera onda (px)
   var CREST = 530;         // altura (en el viewBox) de la cresta de la primera onda
   var heroEnd = document.querySelector('.hero-content');
   function placeWaves() {
     var vw = window.innerWidth;
-    var vh = wrap.clientHeight || window.innerHeight;       // alto real de la capa (incluye la zona bajo la barra de Safari)
+    var vh = (wrap.clientHeight || (window.innerHeight + EXTRA)) - EXTRA;   // alto visible (la capa mide EXTRA px más)
     var s = Math.max(vw / 1600, vh / 900);                 // escala del viewBox (slice)
     var base = (vh - 900 * s) / 2 + CREST * s;             // dónde cae la cresta sin desplazar
     var target = vh * 0.62;                                // respaldo si no hay hero
