@@ -18,7 +18,8 @@
 
   var waves = el('svg', { 'class': 'fondo-waves', viewBox: '0 0 1600 900', preserveAspectRatio: 'xMidYMid slice' }, wrap);
   var scrollG = el('g', { 'class': 'w-scroll' }, waves);
-  var driftG = el('g', { 'class': 'w-drift' }, scrollG);
+  var fitG = el('g', { 'class': 'w-fit' }, scrollG);          // escala vertical para que quepan en pantalla
+  var driftG = el('g', { 'class': 'w-drift' }, fitG);
 
   // Periodo de cada onda = 160 (dos segmentos de 80) → bucle continuo sin saltos.
   // 'o' = opacidad del trazo negro: degradado de la onda superior (más clara) a la inferior (más oscura).
@@ -43,22 +44,32 @@
   var GAP = 24;            // espacio entre los botones y la primera onda (px)
   var CREST = 530;         // altura (en el viewBox) de la cresta de la primera onda
   var heroEnd = document.querySelector('.hero-content');
+  var BOTTOM_PAD = 28;     // margen libre entre la última onda y el borde visible (px)
+  var LAST = 752;          // y (viewBox) del punto más bajo de la última onda
   function placeWaves() {
     var vw = window.innerWidth;
-    var vh = (wrap.clientHeight || (window.innerHeight + EXTRA)) - EXTRA;   // alto visible (la capa mide EXTRA px más)
+    var vh = (wrap.clientHeight || (window.innerHeight + EXTRA)) - EXTRA;   // alto de la capa
+    // Alto realmente visible: en Safari termina antes de su barra inferior y ahí no se pinta nada fijo
+    var vis = Math.min(window.innerHeight, window.visualViewport ? window.visualViewport.height : 1e5);
     var s = Math.max(vw / 1600, vh / 900);                 // escala del viewBox (slice)
     var base = (vh - 900 * s) / 2 + CREST * s;             // dónde cae la cresta sin desplazar
     var target = vh * 0.62;                                // respaldo si no hay hero
     if (heroEnd) target = heroEnd.getBoundingClientRect().bottom + (window.pageYOffset || 0) + GAP;
     var dy = Math.max(-vh * 0.4, Math.min(target - base, vh * 0.5));
     waves.style.transform = 'translateY(' + Math.round(dy) + 'px)';
+    // Si no caben las 4 ondas entre los botones y el borde visible, se aplanan un poco (solo en vertical)
+    var top = base + dy, natural = (LAST - CREST) * s, avail = vis - BOTTOM_PAD - top;
+    var k = natural > 0 ? Math.max(0.3, Math.min(1, avail / natural)) : 1;
+    fitG.setAttribute('transform', 'translate(0 ' + CREST + ') scale(1 ' + k.toFixed(3) + ') translate(0 ' + (-CREST) + ')');
+    wrap.style.setProperty('--vis', vis + 'px');
   }
   placeWaves();
   window.addEventListener('resize', placeWaves);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', placeWaves);
   window.addEventListener('orientationchange', function () { setTimeout(placeWaves, 250); });
   window.addEventListener('load', placeWaves);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeWaves);
-  if (window.ResizeObserver && heroEnd) new ResizeObserver(placeWaves).observe(heroEnd);
+  if (window.ResizeObserver && heroEnd) new ResizeObserver(placeWaves).observe(heroEnd, { box: 'border-box' });
 
   if (reduce) return;
 

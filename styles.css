@@ -327,6 +327,8 @@ footer { background: rgba(233,218,210,0.8); border-top: 1px solid var(--border);
 /* FONDO ANIMADO (iniciales DG + ondas) — solo decorativo */
 /* La capa se extiende 320px por debajo de la pantalla para que, en Safari, las ondas no se corten sobre su barra inferior */
 .fondo { position: fixed; top: 0; left: 0; right: 0; bottom: -320px; z-index: -1; pointer-events: none; overflow: hidden; }
+/* Desvanece el fondo justo en el borde visible (Safari), por si algo llegara a tocarlo */
+.fondo { -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--vis, 100vh) - 26px), transparent var(--vis, 100vh)); mask-image: linear-gradient(to bottom, #000 calc(var(--vis, 100vh) - 26px), transparent var(--vis, 100vh)); }
 .fondo svg { position: absolute; display: block; overflow: visible; }
 .fondo-waves { top: 0; left: 0; width: 100%; height: calc(100% - 320px); }
 .fondo-waves .w-scroll { will-change: transform; }
