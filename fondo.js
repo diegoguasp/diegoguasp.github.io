@@ -43,7 +43,8 @@
   var CREST = 530;         // altura (en el viewBox) de la cresta de la primera onda
   var heroEnd = document.querySelector('.hero-content');
   function placeWaves() {
-    var vw = window.innerWidth, vh = window.innerHeight;
+    var vw = window.innerWidth;
+    var vh = wrap.clientHeight || window.innerHeight;       // alto real de la capa (incluye la zona bajo la barra de Safari)
     var s = Math.max(vw / 1600, vh / 900);                 // escala del viewBox (slice)
     var base = (vh - 900 * s) / 2 + CREST * s;             // dónde cae la cresta sin desplazar
     var target = vh * 0.62;                                // respaldo si no hay hero
