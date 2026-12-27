@@ -37,6 +37,27 @@
 
   document.body.insertBefore(wrap, document.body.firstChild);
 
+  /* Posición vertical: la primera onda arranca justo debajo de los botones del inicio,
+     sea cual sea el dispositivo (calcula el desplazamiento a partir de la posición real). */
+  var GAP = 24;            // espacio entre los botones y la primera onda (px)
+  var CREST = 530;         // altura (en el viewBox) de la cresta de la primera onda
+  var heroEnd = document.querySelector('.hero-content');
+  function placeWaves() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s = Math.max(vw / 1600, vh / 900);                 // escala del viewBox (slice)
+    var base = (vh - 900 * s) / 2 + CREST * s;             // dónde cae la cresta sin desplazar
+    var target = vh * 0.62;                                // respaldo si no hay hero
+    if (heroEnd) target = heroEnd.getBoundingClientRect().bottom + (window.pageYOffset || 0) + GAP;
+    var dy = Math.max(-vh * 0.4, Math.min(target - base, vh * 0.5));
+    waves.style.transform = 'translateY(' + Math.round(dy) + 'px)';
+  }
+  placeWaves();
+  window.addEventListener('resize', placeWaves);
+  window.addEventListener('orientationchange', function () { setTimeout(placeWaves, 250); });
+  window.addEventListener('load', placeWaves);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeWaves);
+  if (window.ResizeObserver && heroEnd) new ResizeObserver(placeWaves).observe(heroEnd);
+
   if (reduce) return;
 
   var maxScroll = 1, ticking = false;

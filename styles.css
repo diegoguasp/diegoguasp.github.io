@@ -326,10 +326,9 @@ footer { background: rgba(233,218,210,0.8); border-top: 1px solid var(--border);
 
 /* FONDO ANIMADO (iniciales DG + ondas) — solo decorativo */
 .fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.fondo svg { position: absolute; display: block; padding: 160px 0 0 0; }
+.fondo svg { position: absolute; display: block; }
 .fondo-waves { inset: 0; width: 100%; height: 100%; }
 .fondo-waves .w-scroll { will-change: transform; }
 .fondo-waves .w-drift { animation: wave-drift 38s linear infinite; }
 @keyframes wave-drift { to { transform: translateX(-160px); } }
-@media (max-width: 900px) { .fondo svg { padding-top: 260px; } }
 @media (prefers-reduced-motion: reduce) { .fondo-waves .w-drift { animation: none; } }
